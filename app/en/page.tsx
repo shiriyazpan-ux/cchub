@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
-import { OG_IMAGE } from "../lib/seo";
 import Link from "next/link";
 import Icon from "../components/Icon";
-import DocumentLanguage from "../components/DocumentLanguage";
+import { englishMeta } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
+import { CurrencyNote, CurrencySwitch, Money } from "../components/Money";
+import type { PlanSlug } from "../lib/currency";
 
 export const metadata: Metadata = {
-  title: "CCHUB | Customer Control Hub",
+  title: { absolute: "CCHUB | Customer Control Hub" },
   description:
     "CCHUB organizes clients, tasks, digital assets and business information, with documents, knowledge, automations, credentials and permissions available by plan.",
   alternates: {
     canonical: "/en",
-    languages: {
-      he: "/",
-      en: "/en",
-    },
+    languages: languageAlternates("/"),
   },
-  openGraph: {
-    title: "CCHUB | Customer Control Hub",
-    description:
-      "Manage clients, tasks, digital assets and business information, with clearly defined features for each plan.",
-    url: "https://web.mycchub.app/en",
-    siteName: "CCHUB",
-    locale: "en_US",
-    type: "website",
-    images: [OG_IMAGE],
-  },
+  robots: { index: true, follow: true },
+  ...englishMeta(
+    "CCHUB | Customer Control Hub",
+    "Manage clients, tasks, digital assets and business information, with clearly defined features for each plan.",
+    "/en",
+  ),
 };
 
 const features = [
@@ -66,22 +61,22 @@ const features = [
   },
 ];
 
-const plans = [
+const plans: { slug: PlanSlug; name: string; clients: string; text: string }[] = [
   {
+    slug: "solo-pro",
     name: "Solo Pro",
-    price: "₪99",
     clients: "Up to 200 clients",
     text: "For a solo business that wants to start working in a more organized way.",
   },
   {
+    slug: "premium",
     name: "Premium",
-    price: "₪199",
     clients: "Up to 1,000 clients",
     text: "For businesses that need leads, documents, knowledge, export, reports and automations.",
   },
   {
+    slug: "enterprise",
     name: "Enterprise",
-    price: "₪399",
     clients: "Up to 5,000 clients",
     text: "For teams that need encrypted credentials, users and advanced permissions.",
   },
@@ -90,10 +85,6 @@ const plans = [
 export default function EnglishPage() {
   return (
     <main dir="ltr" lang="en" className="min-h-screen bg-[#F6FAFF] text-[#071B4D]">
-      {/* Runs while the HTML is parsed, so the page is never painted as Hebrew/RTL. */}
-      <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang="en";document.documentElement.dir="ltr";' }} />
-      <DocumentLanguage lang="en" dir="ltr" />
-
 
       <section className="en-hero relative overflow-hidden border-b border-blue-100">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#F7FBFF_0%,#EEF6FF_100%)]" />
@@ -111,10 +102,10 @@ export default function EnglishPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a className="cchub-button-primary" href="/pricing">
+              <a className="cchub-button-primary" href="/en/pricing">
                 Start 14-day free trial
               </a>
-              <Link className="cchub-button-secondary" href="/">
+              <Link className="cchub-button-secondary" href="/" hrefLang="he">
                 Go to Hebrew site
               </Link>
             </div>
@@ -176,9 +167,14 @@ export default function EnglishPage() {
             <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-600">
               All plans include a 14-day free trial. Choose the plan based on the
               number of clients, the level of control and the features your business needs.
-              A valid payment method is required; the trial total is ₪0 and the selected
+              A valid payment method is required; you are not charged during the trial, and the selected
               subscription renews automatically unless canceled before the trial ends.
             </p>
+          </div>
+
+          <div className="mt-6 flex flex-col items-center gap-3 text-center">
+            <CurrencySwitch lang="en" />
+            <CurrencyNote lang="en" className="max-w-3xl text-sm font-bold leading-7 text-slate-500" />
           </div>
 
           <div className="mt-9 grid gap-6 md:grid-cols-3">
@@ -186,14 +182,14 @@ export default function EnglishPage() {
               <article key={plan.name} className="price-card text-center">
                 <div className="price-label">14-day free trial</div>
                 <h3 className="font-en mt-6 text-3xl font-black">{plan.name}</h3>
-                <div className="font-en mt-4 text-5xl font-black">{plan.price}</div>
+                <div className="font-en mt-4 text-5xl font-black"><Money plan={plan.slug} billing="month" lang="en" /></div>
                 <div className="mt-2 text-sm font-black text-slate-500">per month</div>
                 <div className="mt-5 rounded-2xl bg-blue-50 p-4 font-black text-blue-700">
                   {plan.clients}
                 </div>
                 <p className="mt-5 leading-7 text-slate-600">{plan.text}</p>
                 <div className="price-actions">
-                  <a className="cchub-button-primary justify-center" href="/pricing">
+                  <a className="cchub-button-primary justify-center" href="/en/pricing">
                     View pricing
                   </a>
                 </div>
@@ -216,8 +212,8 @@ export default function EnglishPage() {
             workspace, with additional capabilities according to plan.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <a className="cchub-button-primary" href="/pricing">Start free trial</a>
-            <Link className="cchub-button-dark" href="/">עברית</Link>
+            <a className="cchub-button-primary" href="/en/pricing">Start free trial</a>
+            <Link className="cchub-button-dark" href="/" lang="he" hrefLang="he">עברית</Link>
           </div>
         </div>
       </section>

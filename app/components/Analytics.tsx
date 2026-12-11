@@ -7,6 +7,7 @@ import {
   GA_ID, GTM_ID, PUBLIC_PATHS, analytics, prepareTag, readAdsConsent, readConsent,
   setConsent, subscribeConsent, validContainer, validId, publicUrl,
 } from "../lib/analytics";
+import { isEnglishPath } from "../lib/i18n";
 
 export default function Analytics() {
   const pathname = usePathname();
@@ -20,7 +21,7 @@ export default function Analytics() {
   const publicPage = !!pathname && (PUBLIC_PATHS as readonly string[]).includes(pathname);
   const tagOk = validId(GA_ID) && validContainer(GTM_ID);
   const enabled = tagOk && publicPage && consent === "granted" && typeof window !== "undefined" && !!publicUrl(window.location.href);
-  const english = pathname === "/en";
+  const english = isEnglishPath(pathname);
   const consentText = english
     ? "With your permission, we use Google Analytics to measure visits and predefined button clicks on public pages. Your choice applies to this website and the CCHUB app. You can change it anytime."
     : "באישורכם, נשתמש ב־Google Analytics למדידת ביקורים ולחיצות על כפתורים מוגדרים בעמודים ציבוריים. הבחירה חלה על האתר ועל אפליקציית CCHUB. אפשר לשנות אותה בכל עת.";
@@ -73,6 +74,7 @@ export default function Analytics() {
 
   const title = english ? "Help us improve CCHUB" : "עזרו לנו לשפר את CCHUB";
   const privacyLabel = english ? "Privacy policy" : "מדיניות פרטיות";
+  const privacyHref = english ? "/en/privacy" : "/privacy";
 
   return (
     <>
@@ -102,7 +104,7 @@ export default function Analytics() {
               {english && <p className="text-xs font-bold leading-5">{title}</p>}
               <p className="text-xs leading-5">{consentText}</p>
               {adsOption("mt-1 flex min-h-11 text-xs leading-5")}
-              <a className="inline-flex min-h-11 items-center text-xs underline" href="/privacy">{privacyLabel}</a>
+              <a className="inline-flex min-h-11 items-center text-xs underline" href={privacyHref}>{privacyLabel}</a>
             </div>
           )}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:mt-4 sm:gap-3">
@@ -126,7 +128,7 @@ export default function Analytics() {
             <button type="button" className="min-h-11 shrink-0 rounded-full border border-slate-300 px-3 text-sm font-bold sm:px-4" onClick={() => { setConsent("denied"); setAdsChecked(false); setSettingsOpen(false); setDetailsOpen(false); }}>
               {english ? "Decline analytics" : "ללא מדידה"}
             </button>
-            <a className="hidden min-h-11 items-center px-1 text-sm underline sm:inline-flex" href="/privacy">{privacyLabel}</a>
+            <a className="hidden min-h-11 items-center px-1 text-sm underline sm:inline-flex" href={privacyHref}>{privacyLabel}</a>
           </div>
           <div className="h-2 sm:hidden" aria-hidden="true" />
         </section>

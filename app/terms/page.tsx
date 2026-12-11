@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { OG_IMAGE, SITE_URL } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
 
 export const metadata: Metadata = {
   title: "תנאי שימוש",
   description:
     "תנאי השימוש באתר ובמערכת CCHUB, לרבות חשבון, מנוי, ניסיון חינם, תשלומים, מידע ואינטגרציות.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms", languages: languageAlternates("/terms") },
   openGraph: {
     title: "תנאי שימוש | CCHUB",
     description: "תנאי השימוש באתר ובמערכת CCHUB, לרבות חשבון, מנוי, ניסיון חינם, תשלומים, מידע ואינטגרציות.",

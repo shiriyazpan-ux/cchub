@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+
+// English pages live under /en. Everything else on the site is Hebrew.
+export function isEnglishPath(pathname: string | null | undefined): boolean {
+  return !!pathname && (pathname === "/en" || pathname.startsWith("/en/"));
+}
+
+// Hebrew page -> English page. `ready: false` means the English page still shows
+// placeholder text (prices or texts not decided yet): it is noindex, left out of the
+// sitemap and of hreflang. Flip to true once the final text/price is in place.
+export const EN_PAGES = {
+  "/": { en: "/en", ready: true },
+  "/pricing": { en: "/en/pricing", ready: false }, // waits for the English price (Shiri)
+  "/faq": { en: "/en/faq", ready: false }, // waits for Dana's text
+  "/terms": { en: "/en/terms", ready: false }, // waits for Dana's text
+  "/privacy": { en: "/en/privacy", ready: false }, // waits for Dana's text
+  "/refund": { en: "/en/refund", ready: false }, // waits for Dana's text
+} as const;
+
+export type HebrewPath = keyof typeof EN_PAGES;
+
+// Visitors whose language is neither Hebrew nor English get the English page.
+// One switch: set to "he" to send them to the Hebrew site instead.
+const X_DEFAULT: "en" | "he" = "en";
+
+export function hebrewFor(enPath: string): string {
+  const match = (Object.keys(EN_PAGES) as HebrewPath[]).find((he) => EN_PAGES[he].en === enPath);
+  return match ?? "/";
+}
+
+// hreflang links for a Hebrew/English pair. Empty while the English page is a placeholder.
+export function languageAlternates(hePath: HebrewPath): NonNullable<Metadata["alternates"]>["languages"] | undefined {
+  const page = EN_PAGES[hePath];
+  if (!page.ready) return undefined;
+  return { he: hePath, en: page.en, "x-default": X_DEFAULT === "en" ? page.en : hePath };
+}
+
+// robots for an English page: noindex while it is still a placeholder.
+export function englishRobots(hePath: HebrewPath): Metadata["robots"] {
+  return EN_PAGES[hePath].ready ? { index: true, follow: true } : { index: false, follow: true };
+}

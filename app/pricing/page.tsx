@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import { OG_IMAGE } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
 import AnalyticsLink from "../components/AnalyticsLink";
 import Icon from "../components/Icon";
+import { CurrencyNote, CurrencySwitch, Money } from "../components/Money";
+import type { PlanSlug } from "../lib/currency";
+
+const SLUGS: Record<string, PlanSlug> = { "Solo Pro": "solo-pro", Premium: "premium", Enterprise: "enterprise" };
 
 export const metadata: Metadata = {
   title: "מחירים | חבילות CCHUB לניהול לקוחות ומשימות",
   description:
     "חבילות CCHUB לפי יכולות: Solo Pro ב־99₪, Premium ב־199₪ ו־Enterprise ב־399₪ לחודש כולל מע״מ, עם 14 ימי ניסיון חינם.",
   alternates: {
-    canonical: "/pricing",
+    canonical: "/pricing", languages: languageAlternates("/pricing")
   },
   openGraph: {
     title: "מחירים | CCHUB",
@@ -122,12 +127,14 @@ const plans = [
 const comparisonRows = [
   {
     label: "מחיר חודשי",
+    price: "month" as const,
     basic: "99₪",
     pro: "199₪",
     business: "399₪",
   },
   {
     label: "מחיר שנתי",
+    price: "year" as const,
     basic: "990₪",
     pro: "1,990₪",
     business: "3,990₪",
@@ -260,6 +267,10 @@ export default function PricingPage() {
       </section>
 
       <section className="cchub-container py-14">
+        <div className="mx-auto mb-8 flex max-w-6xl flex-col items-center gap-3 text-center">
+          <CurrencySwitch lang="he" />
+          <CurrencyNote lang="he" className="max-w-3xl text-sm font-bold leading-7 text-slate-500" />
+        </div>
         <div className="pricing-grid mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {plans.map((plan) => (
             <article
@@ -284,7 +295,7 @@ export default function PricingPage() {
 
                 <div className="mt-4 flex items-end justify-center gap-2">
                   <span className="font-en text-5xl font-black text-[#061A44]">
-                    {plan.price}
+                    <Money plan={SLUGS[plan.name]} billing="month" lang="he" />
                   </span>
                   <span className="pb-2 text-sm font-black text-slate-500">
                     {plan.priceText}
@@ -292,7 +303,7 @@ export default function PricingPage() {
                 </div>
 
                 <p className="mt-2 text-sm font-black text-blue-700">
-                  או {plan.yearlyPrice}
+                  או <Money plan={SLUGS[plan.name]} billing="year" lang="he" /> לשנה
                 </p>
 
                 <p className="mt-3 min-h-[58px] text-sm font-bold leading-7 text-slate-500">
@@ -374,9 +385,9 @@ export default function PricingPage() {
                 <div className="p-4 text-right font-black text-[#071B4D]">
                   {row.label}
                 </div>
-                <div className="p-4 text-[#071B4D]">{row.basic}</div>
-                <div className="h-full bg-[#0B7A70]/[0.07] p-4 font-black text-[#071B4D]">{row.pro}</div>
-                <div className="p-4 text-[#071B4D]">{row.business}</div>
+                <div className="p-4 text-[#071B4D]">{row.price ? <Money plan="solo-pro" billing={row.price} lang="he" /> : row.basic}</div>
+                <div className="h-full bg-[#0B7A70]/[0.07] p-4 font-black text-[#071B4D]">{row.price ? <Money plan="premium" billing={row.price} lang="he" /> : row.pro}</div>
+                <div className="p-4 text-[#071B4D]">{row.price ? <Money plan="enterprise" billing={row.price} lang="he" /> : row.business}</div>
               </div>
             ))}
           </div>

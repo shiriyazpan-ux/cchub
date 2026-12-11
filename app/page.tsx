@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { CurrencyLink, CurrencyNote, CurrencySwitch, Money } from "./components/Money";
+import type { PlanSlug } from "./lib/currency";
 import Icon from "./components/Icon";
 import Reveal from "./components/Reveal";
 import VideoShowcase from "./components/VideoShowcase";
@@ -333,17 +335,21 @@ export default function Home() {
             <h2 className="h-h2">בחרו את החבילה שלכם</h2>
             <p className="h-text" style={{ fontSize: 18 }}>כל החבילות מתחילות ב־14 ימי ניסיון חינם. נדרש אמצעי תשלום; החיוב בתקופת הניסיון 0 ₪ והמנוי מתחדש אוטומטית אם לא בוטל.</p>
           </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" }}>
+            <CurrencySwitch lang="he" />
+            <CurrencyNote lang="he" className="h-text" />
+          </div>
           <div className="h-cards" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", alignItems: "stretch" }}>
             {plans.map((p, i) => (
               <div key={p.name} className={`h-price reveal d${i % 3}${p.hot ? " hot" : ""}`}>
                 {p.hot && <span className="h-pill" style={{ alignSelf: "flex-start", background: "#0b7a70", color: "#fff" }}>הכי מומלץ</span>}
                 <b className="font-en" style={{ fontSize: 24 }}>{p.name}</b>
                 <span style={{ color: "#475569" }}>{p.text}</span>
-                <div><span className="h-amount">{p.price}</span><span style={{ color: "#64748b" }}> / לחודש · {p.yearly}</span></div>
+                <div><span className="h-amount"><Money plan={p.slug as PlanSlug} billing="month" lang="he" /></span><span style={{ color: "#64748b" }}> / לחודש</span><div style={{ color: "#64748b", marginTop: 4 }}>או <Money plan={p.slug as PlanSlug} billing="year" lang="he" /> לשנה</div></div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {p.items.map((it) => <span key={it} className="h-check"><Icon name="check" size={20} />{it}</span>)}
                 </div>
-                <a className={`h-btn ${p.hot ? "h-btn-teal" : "h-btn-line"}`} href={`https://mycchub.app/register?plan=${p.slug}&billing=month`} style={{ marginTop: "auto" }}>התחילו 14 ימי ניסיון</a>
+                <CurrencyLink lang="he" className={`h-btn ${p.hot ? "h-btn-teal" : "h-btn-line"}`} href={`https://mycchub.app/register?plan=${p.slug}&billing=month`} style={{ marginTop: "auto" }}>התחילו 14 ימי ניסיון</CurrencyLink>
               </div>
             ))}
           </div>

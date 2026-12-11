@@ -38,6 +38,7 @@ export const PUBLIC_PATHS = [
   "/articles/internal-knowledge-base", "/articles/client-digital-assets", "/articles/task-time-costs",
   "/articles/make-zapier-business-automation", "/articles/user-permissions-business",
   "/privacy", "/terms", "/refund", "/accessibility", "/en",
+  "/en/pricing", "/en/faq", "/en/terms", "/en/privacy", "/en/refund",
 ] as const;
 const publicPaths = new Set<string>(PUBLIC_PATHS);
 const locations = new Set(["header_desktop", "header_mobile", "pricing_monthly", "pricing_yearly", "pricing_footer"]);
@@ -122,7 +123,8 @@ function pageParams(url: URL, referrer: string, attribution: Attribution | null)
   return {
     page_location: url.href, page_referrer: referrer,
     page_title: `CCHUB | ${url.pathname === "/" ? "home" : url.pathname.slice(1)}`,
-    language: url.pathname === "/en" ? "en" : "he",
+    // Every event (page_view, cta_click) carries the site language, so /en can be separated.
+    language: url.pathname === "/en" || url.pathname.startsWith("/en/") ? "en" : "he",
     ...campaignParams(attribution),
   };
 }

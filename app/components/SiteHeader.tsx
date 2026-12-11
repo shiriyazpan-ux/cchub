@@ -5,8 +5,16 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { trackCta } from "../lib/analytics";
+import { EN_PAGES, hebrewFor, isEnglishPath, type HebrewPath } from "../lib/i18n";
+import { rememberLanguage } from "../lib/lang";
 
 const LOGIN_URL = "https://mycchub.app/login";
+
+const englishNav = [
+  { href: "/en", label: "Home" },
+  { href: "/en/pricing", label: "Pricing" },
+  { href: "/en/faq", label: "FAQ" },
+];
 
 const navItems = [
   { href: "/", label: "עמוד הבית" },
@@ -18,19 +26,25 @@ const navItems = [
 ];
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/" || href === "/en") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export default function SiteHeader() {
   const pathname = usePathname() || "/";
-  // /en is the only English page; every other page (and every nav target) is Hebrew.
-  const english = pathname === "/en";
+  // Pages under /en are English; every other page (and every Hebrew nav target) is Hebrew.
+  const english = isEnglishPath(pathname);
   const t = english
     ? { home: "CCHUB - Home", nav: "Main navigation", mobileNav: "Mobile navigation", trial: "14-day free trial", trialShort: "Free trial", login: "Log in", open: "Open menu", close: "Close menu", menu: "Menu" }
     : { home: "CCHUB - עמוד הבית", nav: "ניווט ראשי", mobileNav: "ניווט מובייל", trial: "14 ימי ניסיון חינם", trialShort: "ניסיון חינם", login: "כניסה למערכת", open: "פתיחת תפריט", close: "סגירת תפריט", menu: "תפריט" };
-  // On /en the Hebrew pages are offered through one language link instead of Hebrew nav labels.
-  const items = english ? [{ href: "/", label: "עברית" }] : navItems;
+  // On English pages: the English pages, plus one link to the same page in Hebrew.
+  const items = english ? englishNav : navItems;
+  // Language switch: the same page in the other language when it exists and is ready, otherwise the other home page.
+  const heMatch = EN_PAGES[pathname as HebrewPath];
+  const switchHref = english ? hebrewFor(pathname) : heMatch?.ready ? heMatch.en : "/en";
+  const switchLabel = english ? "עברית" : "English";
+  const switchLang = english ? "he" : "en";
+  const pricingHref = english ? "/en/pricing" : "/pricing";
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -70,7 +84,6 @@ export default function SiteHeader() {
               key={item.href}
               className={`cchub-nav-link whitespace-nowrap ${isActive(pathname, item.href) ? "active" : ""}`}
               href={item.href}
-              {...(english ? { lang: "he", hrefLang: "he" } : {})}
             >
               {item.label}
             </a>
@@ -78,7 +91,10 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <a className="cchub-button-primary whitespace-nowrap" href="/pricing" onClick={() => trackCta({ location: "header_desktop" })}>
+          <a className="cchub-lang-switch" href={switchHref} lang={switchLang} hrefLang={switchLang} onClick={() => rememberLanguage(switchLang)}>
+            {switchLabel}
+          </a>
+          <a className="cchub-button-primary whitespace-nowrap" href={pricingHref} onClick={() => trackCta({ location: "header_desktop" })}>
             {t.trial}
           </a>
           <a className="cchub-button-secondary whitespace-nowrap" href={LOGIN_URL}>
@@ -87,9 +103,12 @@ export default function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
+          <a className="cchub-lang-switch" href={switchHref} lang={switchLang} hrefLang={switchLang} onClick={() => rememberLanguage(switchLang)}>
+            {switchLabel}
+          </a>
           <a
             className="cchub-button-primary cchub-header-cta"
-            href="/pricing"
+            href={pricingHref}
             onClick={() => trackCta({ location: "header_mobile" })}
           >
             <span className="cchub-cta-long">{t.trial}</span>
@@ -123,7 +142,6 @@ export default function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    {...(english ? { lang: "he", hrefLang: "he" } : {})}
                     className={`flex min-h-11 items-center rounded-2xl px-4 py-3 text-sm font-black transition ${
                       active
                         ? "border-s-4 border-[#0B7A70] bg-[#ECFBF9] text-[#061A44]"
@@ -137,7 +155,7 @@ export default function SiteHeader() {
             </nav>
 
             <div className="mt-4 grid gap-2">
-              <a className="cchub-button-primary justify-center" href="/pricing" onClick={() => trackCta({ location: "header_mobile" })}>
+              <a className="cchub-button-primary justify-center" href={pricingHref} onClick={() => trackCta({ location: "header_mobile" })}>
                 {t.trial}
               </a>
               <a className="cchub-button-secondary justify-center" href={LOGIN_URL}>

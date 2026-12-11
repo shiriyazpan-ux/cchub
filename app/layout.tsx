@@ -5,7 +5,9 @@ import SiteHeader from "./components/SiteHeader";
 import SiteContextBar from "./components/SiteContextBar";
 import SiteFooter from "./components/SiteFooter";
 import Analytics from "./components/Analytics";
+import LanguageRouter from "./components/LanguageRouter";
 import { OG_IMAGE } from "./lib/seo";
+import { languageAlternates } from "./lib/i18n";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -44,10 +46,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    languages: {
-      he: "/",
-      en: "/en",
-    },
+    languages: languageAlternates("/"),
   },
   openGraph: {
     title: "CCHUB | מערכת לניהול לקוחות, משימות ומידע עסקי",
@@ -89,6 +88,7 @@ export default function RootLayout({
           <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         <Analytics />
+        <LanguageRouter />
         <SiteHeader />
         <SiteContextBar />
 
