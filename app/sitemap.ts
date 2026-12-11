@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { EN_PAGES, type HebrewPath } from "./lib/i18n";
 
 const baseUrl = "https://web.mycchub.app";
 
@@ -40,10 +41,15 @@ const routes = [
   "/en",
 ];
 
+// English pages join the sitemap only once their final text/price is in (EN_PAGES ready).
+const englishRoutes = (Object.keys(EN_PAGES) as HebrewPath[])
+  .filter((he) => he !== "/" && EN_PAGES[he].ready)
+  .map((he) => EN_PAGES[he].en as string);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return routes.map((route) => ({
+  return [...routes, ...englishRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: now,
     changeFrequency: route === "" ? "weekly" : "monthly",

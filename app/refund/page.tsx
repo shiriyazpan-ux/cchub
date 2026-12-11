@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { OG_IMAGE, SITE_URL } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "מדיניות ביטול והחזרים",
   description:
     "איך מבטלים מנוי ל־CCHUB, עד מתי המנוי נשאר פעיל, ואיך מטופלות בקשות להחזר באמצעות Paddle.",
-  alternates: { canonical: "/refund" },
+  alternates: { canonical: "/refund", languages: languageAlternates("/refund") },
   openGraph: {
     title: "מדיניות ביטול והחזרים | CCHUB",
     description: "איך מבטלים מנוי ל־CCHUB, עד מתי המנוי נשאר פעיל, ואיך מטופלות בקשות להחזר באמצעות Paddle.",

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { hebrewFor, isEnglishPath } from "../lib/i18n";
 
 const hebrewLinks = [
   { href: "/features", label: "יכולות המערכת" },
@@ -13,20 +14,21 @@ const hebrewLinks = [
   { href: "/accessibility", label: "הצהרת נגישות" },
 ];
 
-// Same destinations, English labels. The pages themselves are in Hebrew.
-const englishLinks = [
-  { href: "/features", label: "Features" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/terms", label: "Terms of use" },
-  { href: "/privacy", label: "Privacy policy" },
-  { href: "/refund", label: "Cancellation and refund policy" },
-  { href: "/accessibility", label: "Accessibility statement" },
+// English pages. Features and the accessibility statement exist only in Hebrew, so they
+// are marked as Hebrew links.
+const englishLinks: { href: string; label: string; hebrew?: boolean }[] = [
+  { href: "/en/pricing", label: "Pricing" },
+  { href: "/en/faq", label: "FAQ" },
+  { href: "/en/terms", label: "Terms of use" },
+  { href: "/en/privacy", label: "Privacy policy" },
+  { href: "/en/refund", label: "Cancellation and refund policy" },
+  { href: "/accessibility", label: "Accessibility statement (Hebrew)", hebrew: true },
 ];
 
 export default function SiteFooter() {
-  const english = usePathname() === "/en";
-  const links = english ? englishLinks : hebrewLinks;
+  const pathname = usePathname();
+  const english = isEnglishPath(pathname);
+  const links: { href: string; label: string; hebrew?: boolean }[] = english ? englishLinks : hebrewLinks;
 
   return (
     <footer className="cchub-footer" dir={english ? "ltr" : "rtl"} lang={english ? "en" : "he"}>
@@ -35,10 +37,10 @@ export default function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-center gap-5">
           {english
-            ? <Link href="/" lang="he" hrefLang="he">עברית</Link>
+            ? <Link href={hebrewFor(pathname ?? "/en")} lang="he" hrefLang="he">עברית</Link>
             : <Link href="/">עמוד הבית</Link>}
           {links.map((link) => (
-            <a key={link.href} href={link.href} {...(english ? { hrefLang: "he" } : {})}>{link.label}</a>
+            <a key={link.href} href={link.href} {...(link.hebrew ? { hrefLang: "he" } : {})}>{link.label}</a>
           ))}
           <a className="font-en" dir="ltr" href="mailto:mycchubapp@gmail.com">mycchubapp@gmail.com</a>
         </div>

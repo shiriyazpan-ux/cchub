@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OG_IMAGE } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
 import Icon from "../components/Icon";
 
 export const metadata: Metadata = {
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "שאלות נפוצות על CCHUB: ניהול לקוחות ומשימות, חבילות, ייבוא וייצוא Excel, אוטומציות, הרשאות ו-14 ימי ניסיון חינם.",
   alternates: {
-    canonical: "/faq",
+    canonical: "/faq", languages: languageAlternates("/faq")
   },
   openGraph: {
     title: "שאלות נפוצות | CCHUB",

@@ -67,7 +67,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 /* Compact sign-up CTA in the sticky header, below the desktop-nav breakpoint (1280px). */
 .cchub-header-cta { min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; }
 .cchub-cta-short { display: none; }
-@media (max-width: 359px) { .cchub-cta-long { display: none; } .cchub-cta-short { display: inline; } }
+@media (max-width: 479px) { .cchub-cta-long { display: none; } .cchub-cta-short { display: inline; } }
 @media (max-width: 420px) { .cchub-menu-label { display: none; } }
 .cchub-button-secondary { background: #fff; border: 1px solid #a8e9e0; color: var(--cchub-blue); }
 .cchub-button-secondary:hover { border-color: var(--cchub-blue); transform: translateY(-1px); }
@@ -132,6 +132,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .price-row { display: flex; align-items: center; justify-content: flex-start; gap: 10px; direction: rtl; text-align: right; }
 .price-row-mark { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 999px; background: #dcfce7; color: #16a34a; font-size: 13px; font-weight: 900; line-height: 1; }
 .price-row-text { display: block; text-align: right; }
+/* English (LTR) plan lists: mark on the left, text left-aligned. The Hebrew rules above stay as they are. */
+[dir="ltr"] .price-list, [dir="ltr"] .price-row { direction: ltr; text-align: left; }
+[dir="ltr"] .price-row-text { text-align: left; }
 .price-actions { display: grid; gap: 10px; padding-top: 24px; align-self: end; }
 .price-actions button { width: 100%; }
 
@@ -339,3 +342,16 @@ button { font-family: inherit; cursor: pointer; border: none; }
   .h-grid-bg, .h-mock, .h-toast, .h-eyebrow .h-dot, .h-flowdot::after { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* T-N064: language switch, currency selector, English suggestion bar */
+.cchub-lang-switch { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #bfdbfe; background: #fff; color: #061A44; font-size: 14px; font-weight: 900; white-space: nowrap; }
+.cchub-lang-switch:hover { background: #eff6ff; }
+.cchub-currency { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cchub-currency-label { font-size: 13px; font-weight: 800; color: #64748b; margin-inline-end: 2px; }
+.cchub-currency-btn { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid #bfdbfe; background: #fff; color: #061A44; font-size: 18px; font-weight: 900; cursor: pointer; }
+.cchub-currency-btn.active { background: #061A44; border-color: #061A44; color: #fff; }
+.cchub-currency-btn:focus-visible, .cchub-lang-switch:focus-visible { outline: 3px solid #0B7A70; outline-offset: 2px; }
+.cchub-lang-banner { position: fixed; z-index: 60; inset-inline: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; justify-content: center; padding: 10px 14px; border-radius: 16px; background: #061A44; color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(6,26,68,.3); }
+.cchub-lang-banner-go { color: #fff; text-decoration: underline; font-weight: 900; }
+.cchub-lang-banner button { min-width: 36px; min-height: 36px; background: transparent; color: #fff; border: 0; font-size: 20px; cursor: pointer; }
+@media (max-width: 479px) { .cchub-lang-switch { padding: 0 10px; font-size: 13px; } }

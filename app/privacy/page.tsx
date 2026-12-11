@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { OG_IMAGE, SITE_URL } from "../lib/seo";
+import { languageAlternates } from "../lib/i18n";
 
 export const metadata: Metadata = {
   title: "מדיניות פרטיות",
   description:
     "מדיניות הפרטיות של CCHUB בנוגע לאתר, למערכת, למידע עסקי, לתשלומים ולאינטגרציות.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy", languages: languageAlternates("/privacy") },
   openGraph: {
     title: "מדיניות פרטיות | CCHUB",
     description: "מדיניות הפרטיות של CCHUB בנוגע לאתר, למערכת, למידע עסקי, לתשלומים ולאינטגרציות.",
