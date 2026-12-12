@@ -12,6 +12,7 @@ const LOGIN_URL = "https://mycchub.app/login";
 
 const englishNav = [
   { href: "/en", label: "Home" },
+  { href: "/en/features", label: "Features" },
   { href: "/en/pricing", label: "Pricing" },
   { href: "/en/faq", label: "FAQ" },
 ];
@@ -39,9 +40,9 @@ export default function SiteHeader() {
     : { home: "CCHUB - עמוד הבית", nav: "ניווט ראשי", mobileNav: "ניווט מובייל", trial: "14 ימי ניסיון חינם", trialShort: "ניסיון חינם", login: "כניסה למערכת", open: "פתיחת תפריט", close: "סגירת תפריט", menu: "תפריט" };
   // On English pages: the English pages, plus one link to the same page in Hebrew.
   const items = english ? englishNav : navItems;
-  // Language switch: the same page in the other language when it exists and is ready, otherwise the other home page.
+  // Language switch: the same page in the other language whenever it exists (ready or not), otherwise the other home page.
   const heMatch = EN_PAGES[pathname as HebrewPath];
-  const switchHref = english ? hebrewFor(pathname) : heMatch?.ready ? heMatch.en : "/en";
+  const switchHref = english ? hebrewFor(pathname) : heMatch ? heMatch.en : "/en";
   const switchLabel = english ? "עברית" : "English";
   const switchLang = english ? "he" : "en";
   const pricingHref = english ? "/en/pricing" : "/pricing";

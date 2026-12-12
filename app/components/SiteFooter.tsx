@@ -14,9 +14,10 @@ const hebrewLinks = [
   { href: "/accessibility", label: "הצהרת נגישות" },
 ];
 
-// English pages. Features and the accessibility statement exist only in Hebrew, so they
-// are marked as Hebrew links.
+// English pages. The accessibility statement exists only in Hebrew, so it is marked as a Hebrew link.
+// No links to guides or articles until their English versions exist (T-N085 stages 2-4).
 const englishLinks: { href: string; label: string; hebrew?: boolean }[] = [
+  { href: "/en/features", label: "Features" },
   { href: "/en/pricing", label: "Pricing" },
   { href: "/en/faq", label: "FAQ" },
   { href: "/en/terms", label: "Terms of use" },

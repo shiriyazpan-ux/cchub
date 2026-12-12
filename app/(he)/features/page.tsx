@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { OG_IMAGE } from "../../lib/seo";
 import Icon from "../../components/Icon";
+import { languageAlternates } from "../../lib/i18n";
 
 export const metadata: Metadata = {
   title: "יכולות המערכת | ניהול לקוחות, משימות ומידע עסקי",
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     "הכירו את יכולות CCHUB ואת זמינותן לפי חבילה: לקוחות, משימות, נכסים, מסמכים, ידע, גישות מוצפנות, Excel, אוטומציות, הרשאות וזמני עבודה.",
   alternates: {
     canonical: "/features",
+    languages: languageAlternates("/features"),
   },
   openGraph: {
     title: "יכולות המערכת | CCHUB",

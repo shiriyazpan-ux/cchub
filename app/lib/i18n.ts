@@ -5,16 +5,18 @@ export function isEnglishPath(pathname: string | null | undefined): boolean {
   return !!pathname && (pathname === "/en" || pathname.startsWith("/en/"));
 }
 
-// Hebrew page -> English page. `ready: false` means the English page still shows
-// placeholder text (prices or texts not decided yet): it is noindex, left out of the
-// sitemap and of hreflang. Flip to true once the final text/price is in place.
+// Hebrew page -> English page. `ready: false` means the English page is not approved yet
+// (placeholder text, or a legal text waiting for review): it is noindex, left out of the
+// sitemap and of hreflang. The page still exists and the language switch still leads to it.
+// Flip to true once the final text/price is approved.
 export const EN_PAGES = {
   "/": { en: "/en", ready: true },
-  "/pricing": { en: "/en/pricing", ready: false }, // waits for the English price (Shiri)
-  "/faq": { en: "/en/faq", ready: false }, // waits for Dana's text
-  "/terms": { en: "/en/terms", ready: false }, // waits for Dana's text
-  "/privacy": { en: "/en/privacy", ready: false }, // waits for Dana's text
-  "/refund": { en: "/en/refund", ready: false }, // waits for Dana's text
+  "/features": { en: "/en/features", ready: true }, // T-N085 batch 1
+  "/pricing": { en: "/en/pricing", ready: true }, // T-N085 batch 1
+  "/faq": { en: "/en/faq", ready: true }, // T-N085 batch 1
+  "/terms": { en: "/en/terms", ready: false }, // text is in, waits for legal review (Shiri)
+  "/privacy": { en: "/en/privacy", ready: false }, // text is in, waits for legal review (Shiri)
+  "/refund": { en: "/en/refund", ready: false }, // text is in, waits for legal review (Shiri)
 } as const;
 
 export type HebrewPath = keyof typeof EN_PAGES;
