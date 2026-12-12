@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך מנהלים נכסים דיגיטליים ב-CCHUB | מדריך",
   description: "מדריך לניהול נכסים דיגיטליים ב-CCHUB: אתרים, דומיינים, מערכות, חשבונות ופלטפורמות לפי לקוח.",
-  alternates: { canonical: "/tutorials/digital-assets" },
+  alternates: { canonical: "/tutorials/digital-assets", languages: languageAlternates("/tutorials/digital-assets") },
   openGraph: {
     title: "איך מנהלים נכסים דיגיטליים ב-CCHUB | מדריך | CCHUB",
     description: "מדריך לניהול נכסים דיגיטליים ב-CCHUB: אתרים, דומיינים, מערכות, חשבונות ופלטפורמות לפי לקוח.",

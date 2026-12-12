@@ -26,10 +26,11 @@ export const metadata: Metadata = {
 // Same icons as the Hebrew page, in the same group order.
 const groupIcons = ["💡", "💳", "🔗", "✅", "🛡️"];
 
-// Guides and articles have no English version yet, so they are not linked from here.
+// Tutorials are linked (T-N085 batch 2). Articles have no English version yet, so they are not linked from here.
 const quickLinks = [
   { title: "Features", href: "/en/features", icon: "🧊" },
   { title: "Pricing and plans", href: "/en/pricing", icon: "💳" },
+  { title: "Tutorials", href: "/en/tutorials", icon: "🎬" },
 ];
 
 export default function EnglishFaqPage() {
@@ -53,7 +54,7 @@ export default function EnglishFaqPage() {
       </section>
 
       <section className="cchub-container cchub-section-tight">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           {quickLinks.map((link) => (
             <a
               key={link.title}

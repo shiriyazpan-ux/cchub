@@ -14,6 +14,19 @@ export const EN_PAGES = {
   "/features": { en: "/en/features", ready: true }, // T-N085 batch 1
   "/pricing": { en: "/en/pricing", ready: true }, // T-N085 batch 1
   "/faq": { en: "/en/faq", ready: true }, // T-N085 batch 1
+  "/tutorials": { en: "/en/tutorials", ready: true }, // T-N085 batch 2
+  "/tutorials/add-client": { en: "/en/tutorials/add-client", ready: true }, // T-N085 batch 2
+  "/tutorials/import-excel": { en: "/en/tutorials/import-excel", ready: true }, // T-N085 batch 2
+  "/tutorials/add-task": { en: "/en/tutorials/add-task", ready: true }, // T-N085 batch 2
+  "/tutorials/time-costs": { en: "/en/tutorials/time-costs", ready: true }, // T-N085 batch 2
+  "/tutorials/close-task": { en: "/en/tutorials/close-task", ready: true }, // T-N085 batch 2
+  "/tutorials/daily-workflow": { en: "/en/tutorials/daily-workflow", ready: true }, // T-N085 batch 2
+  "/tutorials/client-documents": { en: "/en/tutorials/client-documents", ready: true }, // T-N085 batch 2
+  "/tutorials/save-passwords": { en: "/en/tutorials/save-passwords", ready: true }, // T-N085 batch 2
+  "/tutorials/digital-assets": { en: "/en/tutorials/digital-assets", ready: true }, // T-N085 batch 2
+  "/tutorials/custom-terms": { en: "/en/tutorials/custom-terms", ready: true }, // T-N085 batch 2
+  "/tutorials/make-zapier": { en: "/en/tutorials/make-zapier", ready: true }, // T-N085 batch 2
+  "/tutorials/user-permissions": { en: "/en/tutorials/user-permissions", ready: true }, // T-N085 batch 2
   "/terms": { en: "/en/terms", ready: false }, // text is in, waits for legal review (Shiri)
   "/privacy": { en: "/en/privacy", ready: false }, // text is in, waits for legal review (Shiri)
   "/refund": { en: "/en/refund", ready: false }, // text is in, waits for legal review (Shiri)

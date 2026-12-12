@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך שומרים מסמכים לפי לקוח ב-CCHUB | מדריך",
   description: "מדריך לריכוז קישורים למסמכים, הצעות מחיר וקבצים לפי לקוח ב-CCHUB.",
-  alternates: { canonical: "/tutorials/client-documents" },
+  alternates: { canonical: "/tutorials/client-documents", languages: languageAlternates("/tutorials/client-documents") },
   openGraph: {
     title: "איך שומרים מסמכים לפי לקוח ב-CCHUB | מדריך | CCHUB",
     description: "מדריך לריכוז קישורים למסמכים, הצעות מחיר וקבצים לפי לקוח ב-CCHUB.",

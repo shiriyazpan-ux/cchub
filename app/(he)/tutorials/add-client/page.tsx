@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך מוסיפים לקוח חדש ב-CCHUB | מדריך",
   description:
     "מדריך קצר להוספת לקוח חדש ב-CCHUB: פתיחת תיק לקוח, הוספת פרטים ושיוך המידע הזמין בחבילה.",
-  alternates: { canonical: "/tutorials/add-client" },
+  alternates: { canonical: "/tutorials/add-client", languages: languageAlternates("/tutorials/add-client") },
   openGraph: {
     title: "איך מוסיפים לקוח חדש ב-CCHUB | מדריך | CCHUB",
     description: "מדריך קצר להוספת לקוח חדש ב-CCHUB: פתיחת תיק לקוח, הוספת פרטים ושיוך המידע הזמין בחבילה.",

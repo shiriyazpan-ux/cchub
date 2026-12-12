@@ -241,24 +241,24 @@ export default function EnglishPricingPage() {
           </div>
 
           <div className="mt-8 overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-sm">
-            <div className="grid grid-cols-4 bg-[#061A44] text-center text-xs font-black text-white sm:text-sm">
+            <div className="grid grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] bg-[#061A44] text-center text-xs font-black text-white sm:text-sm">
               <div className="p-2 text-left sm:p-4">Feature</div>
-              <div className="p-2 sm:p-4">Solo Pro</div>
-              <div className="bg-[#0B7A70] p-2 sm:p-4">Premium</div>
-              <div className="p-2 sm:p-4">Enterprise</div>
+              <div className="px-1 py-2 sm:p-4">Solo Pro</div>
+              <div className="bg-[#0B7A70] px-1 py-2 sm:p-4">Premium</div>
+              <div className="px-1 py-2 sm:p-4">Enterprise</div>
             </div>
 
             {comparisonRows.map((row, index) => (
               <div
                 key={row.label}
-                className={`grid grid-cols-4 items-center border-t border-blue-50 text-center text-xs font-bold sm:text-sm ${
+                className={`grid grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] items-center border-t border-blue-50 text-center text-xs font-bold sm:text-sm ${
                   index % 2 === 0 ? "bg-blue-50/40" : "bg-white"
                 }`}
               >
                 <div className="break-words p-2 text-left font-black text-[#071B4D] sm:p-4">{row.label}</div>
-                <div className="break-words p-2 text-[#071B4D] sm:p-4">{row.price ? <Money plan="solo-pro" billing={row.price} lang="en" /> : row.basic}</div>
-                <div className="h-full break-words bg-[#0B7A70]/[0.07] p-2 font-black text-[#071B4D] sm:p-4">{row.price ? <Money plan="premium" billing={row.price} lang="en" /> : row.pro}</div>
-                <div className="break-words p-2 text-[#071B4D] sm:p-4">{row.price ? <Money plan="enterprise" billing={row.price} lang="en" /> : row.business}</div>
+                <div className="break-words px-1 py-2 text-[#071B4D] sm:p-4">{row.price ? <Money plan="solo-pro" billing={row.price} lang="en" /> : row.basic}</div>
+                <div className="h-full break-words bg-[#0B7A70]/[0.07] px-1 py-2 font-black text-[#071B4D] sm:p-4">{row.price ? <Money plan="premium" billing={row.price} lang="en" /> : row.pro}</div>
+                <div className="break-words px-1 py-2 text-[#071B4D] sm:p-4">{row.price ? <Money plan="enterprise" billing={row.price} lang="en" /> : row.business}</div>
               </div>
             ))}
           </div>

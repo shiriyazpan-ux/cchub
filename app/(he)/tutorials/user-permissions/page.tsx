@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך מנהלים הרשאות משתמשים ב-CCHUB | מדריך",
   description: "מדריך לניהול משתמשים, צוותים והרשאות מתקדמות ב-CCHUB בחבילת Enterprise.",
-  alternates: { canonical: "/tutorials/user-permissions" },
+  alternates: { canonical: "/tutorials/user-permissions", languages: languageAlternates("/tutorials/user-permissions") },
   openGraph: {
     title: "איך מנהלים הרשאות משתמשים ב-CCHUB | מדריך | CCHUB",
     description: "מדריך לניהול משתמשים, צוותים והרשאות מתקדמות ב-CCHUB בחבילת Enterprise.",

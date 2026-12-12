@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך סוגרים משימה ושומרים היסטוריה ב-CCHUB | מדריך",
   description: "מדריך לסגירת משימות ב-CCHUB בלי לאבד תיעוד, החלטות, זמן עבודה והקשר ללקוח.",
-  alternates: { canonical: "/tutorials/close-task" },
+  alternates: { canonical: "/tutorials/close-task", languages: languageAlternates("/tutorials/close-task") },
   openGraph: {
     title: "איך סוגרים משימה ושומרים היסטוריה ב-CCHUB | מדריך | CCHUB",
     description: "מדריך לסגירת משימות ב-CCHUB בלי לאבד תיעוד, החלטות, זמן עבודה והקשר ללקוח.",

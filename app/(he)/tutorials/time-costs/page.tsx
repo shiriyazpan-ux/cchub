@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך עוקבים אחרי זמן עבודה ועלויות ב-CCHUB | מדריך",
   description: "מדריך למעקב זמן עבודה, הערכת שעות ועלויות בתוך משימות CCHUB לצורך סדר, בקרה והתחשבנות.",
-  alternates: { canonical: "/tutorials/time-costs" },
+  alternates: { canonical: "/tutorials/time-costs", languages: languageAlternates("/tutorials/time-costs") },
   openGraph: {
     title: "איך עוקבים אחרי זמן עבודה ועלויות ב-CCHUB | מדריך | CCHUB",
     description: "מדריך למעקב זמן עבודה, הערכת שעות ועלויות בתוך משימות CCHUB לצורך סדר, בקרה והתחשבנות.",

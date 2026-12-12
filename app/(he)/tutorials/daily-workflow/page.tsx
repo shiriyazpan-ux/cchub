@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך בונים סדר עבודה יומי ב-CCHUB | מדריך",
   description: "מדריך לבניית סדר עבודה יומי ב-CCHUB באמצעות תמונה כללית, משימות פתוחות, לקוחות וסטטוסים.",
-  alternates: { canonical: "/tutorials/daily-workflow" },
+  alternates: { canonical: "/tutorials/daily-workflow", languages: languageAlternates("/tutorials/daily-workflow") },
   openGraph: {
     title: "איך בונים סדר עבודה יומי ב-CCHUB | מדריך | CCHUB",
     description: "מדריך לבניית סדר עבודה יומי ב-CCHUB באמצעות תמונה כללית, משימות פתוחות, לקוחות וסטטוסים.",

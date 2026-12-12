@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../lib/i18n";
 import { OG_IMAGE } from "../../lib/seo";
 import Icon from "../../components/Icon";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     "מרכז ההדרכה של CCHUB: מדריכים לניהול לקוחות, משימות, קישורי מסמכים, נכסים דיגיטליים, ייבוא מאקסל, זמן עבודה והרשאות.",
   alternates: {
     canonical: "/tutorials",
+    languages: languageAlternates("/tutorials"),
   },
   openGraph: {
     title: "מדריכים | CCHUB",
