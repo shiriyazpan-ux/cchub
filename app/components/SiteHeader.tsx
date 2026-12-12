@@ -13,6 +13,7 @@ const LOGIN_URL = "https://mycchub.app/login";
 const englishNav = [
   { href: "/en", label: "Home" },
   { href: "/en/features", label: "Features" },
+  { href: "/en/tutorials", label: "Tutorials" },
   { href: "/en/pricing", label: "Pricing" },
   { href: "/en/faq", label: "FAQ" },
 ];

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך עובדים עם Make ו-Zapier ב-CCHUB | מדריך",
   description: "רשימת בדיקה לתכנון וחיבור אוטומציות עם Make או Zapier בחבילות Premium ו-Enterprise.",
-  alternates: { canonical: "/tutorials/make-zapier" },
+  alternates: { canonical: "/tutorials/make-zapier", languages: languageAlternates("/tutorials/make-zapier") },
   openGraph: {
     title: "איך עובדים עם Make ו-Zapier ב-CCHUB | מדריך | CCHUB",
     description: "רשימת בדיקה לתכנון וחיבור אוטומציות עם Make או Zapier בחבילות Premium ו-Enterprise.",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך מתאימים שמות ומונחים במערכת CCHUB | מדריך",
   description: "מדריך להתאמת שמות, מילים ומונחים ב-CCHUB לשפה הפנימית של העסק והצוות.",
-  alternates: { canonical: "/tutorials/custom-terms" },
+  alternates: { canonical: "/tutorials/custom-terms", languages: languageAlternates("/tutorials/custom-terms") },
   openGraph: {
     title: "איך מתאימים שמות ומונחים במערכת CCHUB | מדריך | CCHUB",
     description: "מדריך להתאמת שמות, מילים ומונחים ב-CCHUB לשפה הפנימית של העסק והצוות.",

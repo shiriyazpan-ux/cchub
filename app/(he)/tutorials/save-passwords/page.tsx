@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך שומרים סיסמאות וגישות ב-CCHUB | מדריך",
   description: "מדריך Enterprise לניהול פרטי התחברות מוצפנים לפי לקוח ונכס דיגיטלי ב-CCHUB.",
-  alternates: { canonical: "/tutorials/save-passwords" },
+  alternates: { canonical: "/tutorials/save-passwords", languages: languageAlternates("/tutorials/save-passwords") },
   openGraph: {
     title: "איך שומרים סיסמאות וגישות ב-CCHUB | מדריך | CCHUB",
     description: "מדריך Enterprise לניהול פרטי התחברות מוצפנים לפי לקוח ונכס דיגיטלי ב-CCHUB.",

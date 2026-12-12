@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "../../../lib/i18n";
 import { OG_IMAGE, SITE_URL } from "../../../lib/seo";
 
 export const metadata: Metadata = {
   title: "איך מייבאים לקוחות מאקסל ל-CCHUB | מדריך",
   description:
     "מדריך לייבוא לקוחות מאקסל ל-CCHUB: הכנת הקובץ, התאמת עמודות, בדיקה לפני טעינה ותחילת עבודה מסודרת.",
-  alternates: { canonical: "/tutorials/import-excel" },
+  alternates: { canonical: "/tutorials/import-excel", languages: languageAlternates("/tutorials/import-excel") },
   openGraph: {
     title: "איך מייבאים לקוחות מאקסל ל-CCHUB | מדריך | CCHUB",
     description: "מדריך לייבוא לקוחות מאקסל ל-CCHUB: הכנת הקובץ, התאמת עמודות, בדיקה לפני טעינה ותחילת עבודה מסודרת.",

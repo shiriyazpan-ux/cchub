@@ -39,6 +39,7 @@ export const PUBLIC_PATHS = [
   "/articles/make-zapier-business-automation", "/articles/user-permissions-business",
   "/privacy", "/terms", "/refund", "/accessibility", "/en",
   "/en/features", "/en/pricing", "/en/faq", "/en/terms", "/en/privacy", "/en/refund",
+  "/en/tutorials", "/en/tutorials/add-client", "/en/tutorials/import-excel", "/en/tutorials/add-task", "/en/tutorials/time-costs", "/en/tutorials/close-task", "/en/tutorials/daily-workflow", "/en/tutorials/client-documents", "/en/tutorials/save-passwords", "/en/tutorials/digital-assets", "/en/tutorials/custom-terms", "/en/tutorials/make-zapier", "/en/tutorials/user-permissions",
 ] as const;
 const publicPaths = new Set<string>(PUBLIC_PATHS);
 const locations = new Set(["header_desktop", "header_mobile", "pricing_monthly", "pricing_yearly", "pricing_footer"]);
