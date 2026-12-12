@@ -5,11 +5,12 @@ import { OG_IMAGE_EN } from "../../lib/seo";
 
 // English 404 content and metadata, used by app/global-not-found.tsx for unknown /en/... addresses.
 // Same look as the Hebrew 404 in
-// app/(he)/not-found.tsx; no canonical or hreflang, and noindex comes from Next.js on every 404.
+// app/(he)/not-found.tsx; no canonical or hreflang. noindex is set explicitly: Next.js adds one to
+// every 404, but it was missing from the production HTML, so it is not relied on.
 export const notFoundMetadata: Metadata = {
   title: { absolute: "Page not found | CCHUB" },
   description: "The page you are looking for could not be found.",
-  robots: null,
+  robots: { index: false, follow: false },
   alternates: null,
   openGraph: {
     title: "Page not found | CCHUB",

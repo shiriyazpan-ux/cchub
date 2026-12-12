@@ -4,10 +4,11 @@ import Image from "next/image";
 import { OG_IMAGE } from "../lib/seo";
 
 // A 404 has no address of its own: no canonical, hreflang or og:url pointing at the
-// home page, and robots comes only from the noindex Next.js adds to every 404.
+// home page. noindex is set explicitly: Next.js adds one to every 404, but it was missing
+// from the production HTML, so it is not relied on.
 export const metadata: Metadata = {
   title: "העמוד לא נמצא",
-  robots: null,
+  robots: { index: false, follow: false },
   alternates: null,
   openGraph: {
     title: "העמוד לא נמצא | CCHUB",
